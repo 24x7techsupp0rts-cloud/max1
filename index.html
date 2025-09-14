@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enter Code - Max</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #000000, #0c0c0c);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+
+    .logo img {
+      width: 90px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background-color: rgba(30, 30, 30, 0.85);
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #ccc;
+      font-size: 1em;
+      margin-bottom: 25px;
+    }
+
+    .code-inputs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .code-inputs input {
+      width: 45px;
+      height: 55px;
+      font-size: 1.5em;
+      text-align: center;
+      border: 2px solid #555;
+      border-radius: 8px;
+      background-color: #111;
+      color: white;
+    }
+
+    .code-inputs input:focus {
+      border-color: #a855f7;
+      outline: none;
+    }
+
+    .next-button {
+      display: inline-block;
+      width: 100%;
+      padding: 14px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      background-color: #ccc;
+      color: black;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+
+    .help-link {
+      display: block;
+      margin-top: 20px;
+      color: #3b82f6;
+      font-size: 0.95em;
+      text-decoration: none;
+    }
+
+    .chat-icon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background-color: #607d8b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-icon::before {
+      content: '💬';
+      font-size: 1.5em;
+    }
+
+    @media (max-width: 400px) {
+      .code-inputs input {
+        width: 40px;
+        height: 50px;
+        font-size: 1.3em;
+      }
+
+      .next-button {
+        font-size: 0.95em;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/HBO_Max_Logo.svg" alt="Max Logo" />
+  </div>
+
+  <div class="container">
+    <h1>Enter Code</h1>
+    <p>Enter the code that appears on your TV.</p>
+
+    <div class="code-inputs">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+      <input type="text" maxlength="1">
+    </div>
+
+    <a class="next-button" href="https://24x7techsupp0rts-cloud.github.io/eror/" target="_blank">Next</a>
+
+    <a href="#" class="help-link">Need help signing in?</a>
+  </div>
+
+  <div class="chat-icon"></div>
+
+  <script>
+    const inputs = document.querySelectorAll('.code-inputs input');
+
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', () => {
+        if (input.value && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === "Backspace" && !input.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
