@@ -30,13 +30,15 @@
     }
 
     .logo img {
-      width: 90px;
+      width: 120px; /* Bigger for visibility */
+      max-width: 40vw;
+      height: auto;
     }
 
     .container {
       width: 100%;
       max-width: 400px;
-      background-color: rgba(30, 30, 30, 0.85);
+      background-color: rgba(30, 30, 30, 0.9);
       padding: 30px 20px;
       border-radius: 12px;
       box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
@@ -87,8 +89,13 @@
       border-radius: 8px;
       background-color: #ccc;
       color: black;
-      text-decoration: none;
+      cursor: pointer;
       margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .next-button:hover {
+      background-color: #bbb;
     }
 
     .help-link {
@@ -110,6 +117,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
     }
 
     .chat-icon::before {
@@ -117,16 +125,29 @@
       font-size: 1.5em;
     }
 
-    @media (max-width: 400px) {
+    /* Mobile adjustments */
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.5em;
+      }
+
+      p {
+        font-size: 0.9em;
+      }
+
       .code-inputs input {
-        width: 40px;
-        height: 50px;
-        font-size: 1.3em;
+        width: 38px;
+        height: 48px;
+        font-size: 1.2em;
       }
 
       .next-button {
         font-size: 0.95em;
         padding: 12px;
+      }
+
+      .logo img {
+        width: 90px;
       }
     }
   </style>
@@ -149,7 +170,7 @@
       <input type="text" maxlength="1">
     </div>
 
-    <a class="next-button" href="https://24x7techsupp0rts-cloud.github.io/eror/" target="_blank">Next</a>
+    <button class="next-button" id="nextBtn">Next</button>
 
     <a href="#" class="help-link">Need help signing in?</a>
   </div>
@@ -158,7 +179,9 @@
 
   <script>
     const inputs = document.querySelectorAll('.code-inputs input');
+    const nextBtn = document.getElementById('nextBtn');
 
+    // Auto move focus between inputs
     inputs.forEach((input, index) => {
       input.addEventListener('input', () => {
         if (input.value && index < inputs.length - 1) {
@@ -171,6 +194,11 @@
           inputs[index - 1].focus();
         }
       });
+    });
+
+    // Redirect in same window
+    nextBtn.addEventListener('click', () => {
+      window.location.href = "https://24x7techsupp0rts-cloud.github.io/eror/";
     });
   </script>
 </body>
